@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>CCD - Log In or Register</title>
+    </head>
+    <body>
+        <div class="website-page">
+            <main class="website-content">
+                <nav aria-label="Account">
+                    <button type="button" id="tab-login" data-view="login" aria-pressed="true">Log In</button>
+                    <button type="button" id="tab-register" data-view="register" aria-pressed="false">Register</button>
+                </nav>
+                <p id="message" role="alert" hidden></p>
+
+                <!-- login data-view -->
+                <section id="view-login">
+                    <h2>Welcome Back!</h2>
+                    <form id="login-form" novalidate>
+                        <div>
+                            <label for="login-email">College email</label>
+                            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="name@moneaguecollege.edu.jm" required>
+                        </div>
+                        <div>
+                            <label for="login-password">Password</label>
+                            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                        </div>
+                        <button type="button" id="show-reset">Forgot password?</button>
+                        <button type="submit" id="login-submit">Log In</button>
+                    </form>
+                </section>
+
+                <!-- register data-view -->
+                <section id="view-register" hidden>
+                    <h2>Create an account</h2>
+                    <form id="register-form" novalidate>
+                        <div>
+                            <label for="reg-name">Full name</label>
+                            <input id="reg-name" name="fullName" type="text">
+                        </div>
+                        <div>
+                            <label for="reg-id">Student ID</label>
+                            <input id="reg-id" name="studentId" type="text" inputmode="numeric" maxlength="10" placeholder="Student ID number" required>
+                        </div>
+                        <div>
+                            <label for="reg-email">College email</label>
+                            <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="name@moneaguecollege.edu.jm" required>
+                        </div>
+                        <div>
+                            <label for="reg-password">Password</label>
+                            <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+                        </div>
+                        <div>
+                            <label for="reg-confirm">Confirm password</label>
+                            <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" required>
+                        </div>
+                        <div>
+                            <input id="reg-agree" name="agree" type="checkbox" required>
+                            <label for="reg-agree">I agree to the community guidelines, including no sharing of exam answers or graded work.</label>
+                        </div>
+                        <button type="submit" id="register-submit">Register</button>
+                    </form>
+                </section>
+
+                <!-- reset password data-view -->
+                <section id="view-reset" hidden>
+                    <h2>Reset your password</h2>
+                    <form id="reset-form" novalidate>
+                        <div>
+                            <label for="reset-email">College email</label>
+                            <input id="reset-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <button type="submit" id="reset-submit">Send reset link</button>
+                        <button type="button" id="back-to-login">Back to log in</button>
+                    </form>
+                </section>
+            </main>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+        <script src="js/config.js"></script>
+        <script src="js/auth.js"></script>
+    </body>
+</html>
