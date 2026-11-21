@@ -84,7 +84,7 @@ document.getElementById("register-form").addEventListener("submit", async (event
         email, password, 
         options: {
             data: { full_name: fullName, student_id: studentId },
-            emailRedirectTo: new URL(CCD_CONFIG.HOME_PAGE, window.location.href).href
+            emailRedirectTo: new URL(CCD_CONFIG.HOME_PAGE, CCD_CONFIG.SITE_URL).href
         }
     });
     setBusy(button, false);
@@ -110,7 +110,7 @@ document.getElementById("reset-form").addEventListener("submit", async (event) =
     if (!isCollegeEmail(email)) return showMessage("enter your college email address.");
 
     setBusy(button, true, "Sending...");
-    await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL(CCD_CONFIG.RESET_PASSWORD_PAGE, window.location.href).href });
+    await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL(CCD_CONFIG.RESET_PASSWORD_PAGE, CCD_CONFIG.SITE_URL).href });
     setBusy(button, false);
     showMessage("If that email belongs to a CCD account, a reset link is on its way.", false);
 });
