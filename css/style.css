@@ -1,0 +1,568 @@
+/* ---------- CCD dashboard styles (Instagram x X layout, solid background) ---------- */
+
+:root {
+  --bg: #ffffff;
+  --ink: #141414;
+  --muted: #6b6b73;
+  --purple: #6d28d9;
+  --purple-light: #7c3aed;
+  --purple-tint: #f3effe;
+  --gold: #f7c96b;
+  --border: #e6e6eb;
+  --hover: #f2f2f5;
+  --sidebar-w: 244px;
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--purple-light);
+  outline-offset: 2px;
+}
+
+/* ---------- Icons ---------- */
+
+.icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.icon-btn {
+  display: flex;
+  padding: 6px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--hover);
+}
+
+.icon-btn .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- Page grid: sidebar | feed | right panel ---------- */
+
+.website-page {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) 368px;
+  min-height: 100vh;
+}
+
+/* ---------- Left sidebar (labels show on wide screens, icons only below) ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100vh;
+  padding: 24px 12px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.logo {
+  padding: 0 12px 20px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar nav a,
+#logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sidebar nav a:hover,
+#logout-btn:hover {
+  background: var(--hover);
+}
+
+.sidebar nav a[aria-current="page"] {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+#logout-btn {
+  margin-top: auto;
+}
+
+@media (max-width: 1263px) {
+  :root {
+    --sidebar-w: 72px;
+  }
+  .sidebar {
+    align-items: center;
+  }
+  .logo {
+    padding: 0 0 20px;
+    font-size: 1.1rem;
+  }
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Center feed ---------- */
+
+main {
+  min-width: 0;
+  min-height: 100vh;
+  border-right: 1px solid var(--border);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.feed-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.feed-tabs {
+  display: flex;
+  overflow-x: auto;
+}
+
+.feed-tabs a {
+  position: relative;
+  flex: 1;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.feed-tabs a:hover {
+  color: var(--ink);
+}
+
+.feed-tabs a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.feed-tabs a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--purple-light);
+}
+
+/* ---------- Notice posts (Instagram structure, divider lines only) ---------- */
+
+.post {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.avatar-ring {
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--purple-light));
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--purple);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.post-author {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.badge {
+  margin: 0 2px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.post-time {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Square tile: the notice title on a coloured background */
+.post-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.post-media h3 {
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.post-media--registration {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+  color: #ffffff;
+}
+
+.post-media--assembly {
+  background: linear-gradient(135deg, #141414 0%, #3b2a6b 100%);
+  color: #ffffff;
+}
+
+.post-media--events {
+  background: linear-gradient(135deg, #fbe3a0 0%, var(--gold) 100%);
+  color: var(--ink);
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 4px;
+}
+
+.category-chip {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--purple-tint);
+  color: var(--purple);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.post-caption {
+  font-size: 0.9rem;
+}
+
+.post-caption strong {
+  margin-right: 4px;
+}
+
+.post-attachment {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--purple);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.post-attachment:hover {
+  background: var(--purple-tint);
+}
+
+/* ---------- Right panel ---------- */
+
+.right-panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100vh;
+  padding: 28px 24px 20px;
+  overflow-y: auto;
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar--lg {
+  width: 52px;
+  height: 52px;
+  font-size: 0.85rem;
+}
+
+.account-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-username {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.account-name {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.text-link,
+.panel-heading a {
+  color: var(--purple);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link:hover,
+.panel-heading a:hover {
+  color: var(--ink);
+}
+
+#search {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  background: var(--hover);
+  border: 0;
+  border-radius: 10px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.panel-heading h2 {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.panel-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.panel-list li > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--purple-tint);
+  color: var(--purple);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.row-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.row-sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.panel-footer {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.panel-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin-bottom: 12px;
+}
+
+.panel-footer nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.panel-footer nav a:hover {
+  text-decoration: underline;
+}
+
+.panel-footer nav a:not(:last-child)::after {
+  content: "\00b7";
+  margin: 0 5px;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1100px) {
+  .website-page {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+  .right-panel {
+    display: none;
+  }
+}
+
+/* phones: sidebar becomes a bottom tab bar, like Instagram */
+@media (max-width: 760px) {
+  .website-page {
+    display: block;
+  }
+  .sidebar {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    height: 56px;
+    padding: 0 8px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    border-right: 0;
+  }
+  .logo {
+    display: none;
+  }
+  .sidebar nav {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  #logout-btn {
+    margin-top: 0;
+  }
+  main {
+    padding-bottom: 72px;
+    border-right: 0;
+  }
+  .post {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

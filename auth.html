@@ -4,10 +4,27 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>CCD - Log In or Register</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+        <link rel="stylesheet" href="css/auth.css">
     </head>
     <body>
         <div class="website-page">
+
+            <!-- Brand panel -->
+            <aside class="brand-panel">
+                <a class="brand-logo" href="index.html">CCD</a>
+                <div class="brand-text">
+                    <h2>One place for everything at The Moneague College.</h2>
+                    <p>Official notices from the admin office, plus notes, study tips and campus conversation from fellow students.</p>
+                </div>
+                <p class="brand-footer">Central College Database &middot; Verified students only</p>
+            </aside>
+
             <main class="website-content">
+                <a class="back-link" href="index.html">&larr; Back to home</a>
+
                 <nav aria-label="Account">
                     <button type="button" id="tab-login" data-view="login" aria-pressed="true">Log In</button>
                     <button type="button" id="tab-register" data-view="register" aria-pressed="false">Register</button>
@@ -16,63 +33,66 @@
 
                 <!-- login data-view -->
                 <section id="view-login">
-                    <h2>Welcome Back!</h2>
+                    <h1>Welcome back!</h1>
                     <form id="login-form" novalidate>
-                        <div>
+                        <div class="field">
                             <label for="login-email">College email</label>
                             <input id="login-email" name="email" type="email" autocomplete="email" placeholder="name@moneaguecollege.edu.jm" required>
                         </div>
-                        <div>
+                        <div class="field">
                             <label for="login-password">Password</label>
                             <input id="login-password" name="password" type="password" autocomplete="current-password" required>
                         </div>
-                        <button type="button" id="show-reset">Forgot password?</button>
+                        <button type="button" id="show-reset" class="link-btn">Forgot password?</button>
                         <button type="submit" id="login-submit">Log In</button>
                     </form>
+                    <p class="form-note">Access is limited to verified students and staff.</p>
                 </section>
 
                 <!-- register data-view -->
                 <section id="view-register" hidden>
-                    <h2>Create an account</h2>
+                    <h1>Create an account</h1>
                     <form id="register-form" novalidate>
-                        <div>
+                        <div class="field">
                             <label for="reg-name">Full name</label>
-                            <input id="reg-name" name="fullName" type="text">
+                            <input id="reg-name" name="fullName" type="text" autocomplete="name" required>
                         </div>
-                        <div>
+                        <div class="field">
                             <label for="reg-id">Student ID</label>
-                            <input id="reg-id" name="studentId" type="text" inputmode="numeric" maxlength="10" placeholder="Student ID number" required>
+                            <input id="reg-id" name="studentId" type="text" inputmode="numeric" maxlength="10" placeholder="10-digit student ID" required>
                         </div>
-                        <div>
+                        <div class="field">
                             <label for="reg-email">College email</label>
                             <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="name@moneaguecollege.edu.jm" required>
                         </div>
-                        <div>
+                        <div class="field">
                             <label for="reg-password">Password</label>
                             <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+                            <small>At least 8 characters.</small>
                         </div>
-                        <div>
+                        <div class="field">
                             <label for="reg-confirm">Confirm password</label>
                             <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" required>
                         </div>
-                        <div>
+                        <div class="checkbox-row">
                             <input id="reg-agree" name="agree" type="checkbox" required>
                             <label for="reg-agree">I agree to the community guidelines, including no sharing of exam answers or graded work.</label>
                         </div>
                         <button type="submit" id="register-submit">Register</button>
                     </form>
+                    <p class="form-note">We only collect what is needed to verify you are a student. After registering, check your college email (and spam folder) for a verification link.</p>
                 </section>
 
                 <!-- reset password data-view -->
                 <section id="view-reset" hidden>
-                    <h2>Reset your password</h2>
+                    <h1>Reset your password</h1>
                     <form id="reset-form" novalidate>
-                        <div>
+                        <div class="field">
                             <label for="reset-email">College email</label>
                             <input id="reset-email" name="email" type="email" autocomplete="email" required>
                         </div>
                         <button type="submit" id="reset-submit">Send reset link</button>
-                        <button type="button" id="back-to-login">Back to log in</button>
+                        <button type="button" id="back-to-login" class="link-btn">Back to log in</button>
                     </form>
                 </section>
             </main>

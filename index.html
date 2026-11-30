@@ -3,14 +3,57 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>CCD - Home</title>
+        <title>CCD - Central College Database | The Moneague College</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+        <link rel="stylesheet" href="css/landing.css">
     </head>
     <body>
-        <div class="website-page">
-            <main class="website-content">
-                <p>Welcome to the CCD!</p>
-            </main>
-        </div>
+        <header class="site-header">
+            <strong class="logo">CCD</strong>
+            <nav aria-label="Main">
+                <a href="#about">About</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a class="btn" href="auth.html">Log In</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <p class="eyebrow">Central College Database</p>
+                <h1>One place for everything at The Moneague College.</h1>
+                <p class="lead">CCD brings official notices and student conversation together, so nobody on campus is left out of the loop.</p>
+                <div class="actions">
+                    <a class="btn" href="auth.html">Log In or Register</a>
+                    <a class="btn btn--ghost" href="dashboard.html">Go to Dashboard</a>
+                </div>
+            </section>
+
+            <section class="about" id="about" aria-labelledby="about-heading">
+                <h2 id="about-heading">Why we built it</h2>
+                <p>Right now, the General Assembly on Mondays is the only thing that brings the whole campus together, and students without classes at that time can miss important information. Group chats are slow to share notices, the college's Instagram page doesn't post sensitive details like registration deadlines, and notice boards aren't updated often enough. CCD puts it all in one place.</p>
+            </section>
+
+            <section class="features" aria-label="What CCD offers">
+                <article>
+                    <h3>Official notices</h3>
+                    <p>The admin office posts announcements, assembly summaries, events and deadlines as soon as they are ready.</p>
+                </article>
+                <article>
+                    <h3>Student discussion</h3>
+                    <p>Share course notes, study tips and thoughts on campus life. Exam answers and graded work are not allowed.</p>
+                </article>
+                <article>
+                    <h3>Verified students only</h3>
+                    <p>Register with your student ID and college email, so internal information stays within the college.</p>
+                </article>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 CCD &middot; The Moneague College</p>
+        </footer>
 
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
         <script src="js/config.js"></script>

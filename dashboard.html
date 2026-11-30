@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>CCD - Dashboard</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <div class="website-page" id="website-page">
+
+            <!-- LEFT: logo, navigation, log out -->
+            <header class="sidebar">
+                <strong class="logo">CCD</strong>
+                <nav aria-label="Main">
+                    <a href="dashboard.html" aria-current="page" title="Dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="label">Dashboard</span></a>
+                    <a href="#" title="Notices"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="label">Notices</span></a>
+                    <a href="#" title="Academics"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="label">Academics</span></a>
+                    <a href="#" title="Profile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="label">Profile</span></a>
+                </nav>
+                <button type="button" id="logout-btn" title="Log Out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span class="label">Log Out</span></button>
+            </header>
+
+            <!-- CENTER: the feed -->
+            <main class="website-content">
+                <div class="feed">
+                    <h1 class="visually-hidden">Hello, <span id="welcome-name">student</span></h1>
+
+                    <section aria-labelledby="notices-heading">
+                        <div class="feed-header">
+                            <h2 id="notices-heading" class="visually-hidden">Official Notices</h2>
+                            <nav class="feed-tabs" aria-label="Notice categories">
+                                <a href="#" aria-current="true">All</a>
+                                <a href="#">Registration</a>
+                                <a href="#">Assembly</a>
+                                <a href="#">Events</a>
+                                <a href="#">Deadlines</a>
+                            </nav>
+                        </div>
+
+                        <!-- Static examples. These will be replaced with notices loaded from the database. -->
+                    <article class="post">
+                        <div class="post-header">
+                            <div class="avatar-ring"><div class="avatar" aria-hidden="true">CCD</div></div>
+                            <p class="post-author">Admin Office <span class="badge">Official</span> <span class="post-time">&middot; <time datetime="2026-11-20">20 Nov</time></span></p>
+                            <button type="button" class="icon-btn" aria-label="More options"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+                        </div>
+                        <div class="post-media post-media--registration">
+                            <h3>Semester registration deadline</h3>
+                        </div>
+                        <div class="post-actions">
+                            <span class="category-chip">Registration</span>
+                            <button type="button" class="icon-btn" aria-label="Save notice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                        </div>
+                        <p class="post-caption"><strong>Admin Office</strong> Registration for the upcoming semester closes on [DATE]. Students who have not registered by then may be charged a late fee. Please visit the admin office if you have any issues.</p>
+                        <a class="post-attachment" href="#">1 attachment</a>
+                    </article>
+                    <article class="post">
+                        <div class="post-header">
+                            <div class="avatar-ring"><div class="avatar" aria-hidden="true">CCD</div></div>
+                            <p class="post-author">Admin Office <span class="badge">Official</span> <span class="post-time">&middot; <time datetime="2026-11-17">17 Nov</time></span></p>
+                            <button type="button" class="icon-btn" aria-label="More options"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+                        </div>
+                        <div class="post-media post-media--assembly">
+                            <h3>General Assembly summary</h3>
+                        </div>
+                        <div class="post-actions">
+                            <span class="category-chip">Assembly</span>
+                            <button type="button" class="icon-btn" aria-label="Save notice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                        </div>
+                        <p class="post-caption"><strong>Admin Office</strong> Key points from Monday's General Assembly: [summary of announcements goes here].</p>
+                    </article>
+                    <article class="post">
+                        <div class="post-header">
+                            <div class="avatar-ring"><div class="avatar" aria-hidden="true">CCD</div></div>
+                            <p class="post-author">Admin Office <span class="badge">Official</span> <span class="post-time">&middot; <time datetime="2026-11-15">15 Nov</time></span></p>
+                            <button type="button" class="icon-btn" aria-label="More options"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+                        </div>
+                        <div class="post-media post-media--events">
+                            <h3>Upcoming college event</h3>
+                        </div>
+                        <div class="post-actions">
+                            <span class="category-chip">Events</span>
+                            <button type="button" class="icon-btn" aria-label="Save notice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                        </div>
+                        <p class="post-caption"><strong>Admin Office</strong> Join us on [DATE] at [LOCATION] for [EVENT NAME]. All verified students are welcome.</p>
+                    </article>
+                    </section>
+                </div>
+            </main>
+
+            <!-- RIGHT: account and quick info -->
+            <aside class="right-panel" aria-label="Account and quick info">
+                <div class="account-card">
+                    <div class="avatar avatar--lg" id="account-avatar" aria-hidden="true">ST</div>
+                    <div class="account-text">
+                        <p class="account-username" id="account-username">@ccduser</p>
+                        <p class="account-name" id="account-name">Student</p>
+                    </div>
+                    <a href="#" class="text-link">Profile</a>
+                </div>
+
+                <div role="search">
+                    <input type="search" id="search" aria-label="Search posts and notices" placeholder="Search posts and notices">
+                </div>
+
+                <section aria-labelledby="deadlines-heading">
+                    <div class="panel-heading">
+                        <h2 id="deadlines-heading">Upcoming deadlines</h2>
+                        <a href="#">See all</a>
+                    </div>
+                    <ul class="panel-list">
+                        <li><div class="row-icon" aria-hidden="true">R</div><div><p class="row-title">Registration closes</p><p class="row-sub">[DATE]</p></div><a href="#" class="text-link">View</a></li>
+                        <li><div class="row-icon" aria-hidden="true">F</div><div><p class="row-title">Fee payment due</p><p class="row-sub">[DATE]</p></div><a href="#" class="text-link">View</a></li>
+                        <li><div class="row-icon" aria-hidden="true">E</div><div><p class="row-title">[Event name]</p><p class="row-sub">[DATE]</p></div><a href="#" class="text-link">View</a></li>
+                    </ul>
+                </section>
+
+                <footer class="panel-footer">
+                    <nav aria-label="Site information">
+                        <a href="#">About</a><a href="#">Help</a><a href="#">Guidelines</a><a href="#">Privacy</a><a href="#">Terms</a>
+                    </nav>
+                    <p>&copy; 2026 CCD &middot; THE MONEAGUE COLLEGE</p>
+                </footer>
+            </aside>
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+        <script src="js/config.js"></script>
+        <script src="js/dashboard.js"></script>
+    </body>
+</html>
