@@ -1,0 +1,32 @@
+/* Colours for each post type (used on the dashboard and the New Post page) */
+
+.type-pill {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: #141414;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.type-pill[data-type="announcements"] {
+  background: #6d28d9;
+  color: #ffffff;
+}
+
+.type-pill[data-type="assembly"] {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.type-pill[data-type="events"] {
+  background: #f7c96b;
+  color: #141414;
+}
+
+.type-pill[data-type="deadlines"] {
+  background: #b42318;
+  color: #ffffff;
+}

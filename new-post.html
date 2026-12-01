@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>CCD - Create</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+        <link rel="stylesheet" href="css/auth.css">
+        <link rel="stylesheet" href="css/post-types.css">
+        <link rel="stylesheet" href="css/new-post.css">
+    </head>
+    <body>
+        <!-- Hidden until we confirm the user is an admin -->
+        <div class="website-page" id="website-page" hidden>
+            <main class="website-content">
+                <a class="back-link" href="dashboard.html">&larr; Back to dashboard</a>
+                <h1>Create</h1>
+
+                <nav aria-label="What to create">
+                    <button type="button" id="tab-post" data-view="post" aria-pressed="true">Post</button>
+                    <button type="button" id="tab-date" data-view="date" aria-pressed="false">Date</button>
+                </nav>
+                <p id="message" role="alert" hidden></p>
+
+                <!-- post data-view -->
+                <section id="view-post">
+                    <form id="post-form" novalidate>
+                        <fieldset class="type-picker">
+                            <legend>Post type</legend>
+                            <div class="type-options" id="type-options"></div>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="post-image">Image</label>
+                            <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+                            <small>JPG, PNG or WebP, up to 5 MB.</small>
+                        </div>
+
+                        <img id="image-preview" class="image-preview" alt="Preview of the selected image" hidden>
+
+                        <div class="field">
+                            <label for="post-caption">Caption (optional)</label>
+                            <textarea id="post-caption" name="caption" rows="6" maxlength="2200"></textarea>
+                        </div>
+
+                        <button type="submit" id="post-submit">Post</button>
+                    </form>
+                </section>
+
+                <!-- date data-view -->
+                <section id="view-date" hidden>
+                    <form id="date-form" novalidate>
+                        <div class="field">
+                            <label for="date-title">Title</label>
+                            <input id="date-title" name="dateTitle" type="text" maxlength="100" placeholder="e.g. Registration closes" required>
+                        </div>
+                        <div class="field">
+                            <label for="date-value">Date</label>
+                            <input id="date-value" name="eventDate" type="date" required>
+                        </div>
+                        <div class="field">
+                            <label for="date-description">Description (optional)</label>
+                            <textarea id="date-description" name="description" rows="4" maxlength="300"></textarea>
+                        </div>
+                        <button type="submit" id="date-submit">Add date</button>
+                    </form>
+                </section>
+            </main>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+        <script src="js/config.js"></script>
+        <script src="js/post-types.js"></script>
+        <script src="js/new-post.js"></script>
+    </body>
+</html>

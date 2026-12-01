@@ -5,7 +5,6 @@
   --muted: #5f5f66;
   --purple: #6d28d9;
   --purple-light: #7c3aed;
-  --purple-tint: #f3effe;
   --border: #d9d9e0;
   --hover: #f2f2f5;
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -27,7 +26,7 @@ body {
   background: #ffffff;
 }
 
-h1, h2, p {
+h1, p {
   margin: 0;
 }
 
@@ -38,74 +37,29 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- Page: brand panel | form ---------- */
+/* ---------- One centred column ---------- */
 
 .website-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 100vh;
-}
-
-/* ---------- Brand panel ---------- */
-
-.brand-panel {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 48px 56px;
-  background: var(--purple);
-  color: #ffffff;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48px 20px;
 }
-
-.brand-logo {
-  color: #ffffff;
-  font-size: 1.7rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  text-decoration: none;
-}
-
-.brand-text h2 {
-  max-width: 460px;
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.5px;
-}
-
-.brand-text p {
-  max-width: 420px;
-  margin-top: 16px;
-  font-size: 1rem;
-  opacity: 0.92;
-}
-
-.brand-footer {
-  font-size: 0.8rem;
-  opacity: 0.85;
-}
-
-/* ---------- Form side ---------- */
 
 main {
-  align-self: center;
   width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-  padding: 40px 24px;
+  max-width: 400px;
 }
 
-.back-link {
-  display: inline-block;
-  margin-bottom: 24px;
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-decoration: none;
-}
-
-.back-link:hover {
+.logo {
+  display: block;
+  margin-bottom: 32px;
   color: var(--ink);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+  text-decoration: none;
 }
 
 /* Log In / Register switch */
@@ -129,7 +83,6 @@ main > nav button {
   border: 0;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
 }
 
 main > nav button[aria-pressed="true"] {
@@ -158,10 +111,9 @@ main > nav button[aria-pressed="true"] {
 }
 
 section h1 {
-  margin-bottom: 24px;
-  font-size: 1.7rem;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.5px;
 }
 
 form {
@@ -169,22 +121,11 @@ form {
   gap: 16px;
 }
 
-.field label,
-.checkbox-row label {
+label {
   display: block;
-}
-
-.field label {
   margin-bottom: 6px;
   font-size: 0.85rem;
   font-weight: 600;
-}
-
-.field small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.75rem;
 }
 
 input[type="text"],
@@ -199,10 +140,6 @@ input[type="password"] {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
-}
-
-input::placeholder {
-  color: #8a8a93;
 }
 
 input[type="text"]:focus,
@@ -228,14 +165,13 @@ input[type="password"]:focus {
 }
 
 .checkbox-row label {
+  margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-weight: 400;
 }
 
-/* Main action buttons */
 button[type="submit"] {
   min-height: 48px;
-  margin-top: 4px;
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -244,7 +180,6 @@ button[type="submit"] {
   border: 0;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.15s;
 }
 
 button[type="submit"]:hover {
@@ -272,38 +207,4 @@ button[type="submit"]:disabled {
 .link-btn:hover {
   color: var(--ink);
   text-decoration: underline;
-}
-
-.form-note {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-/* ---------- Small screens ---------- */
-
-@media (max-width: 860px) {
-  .website-page {
-    grid-template-columns: 1fr;
-  }
-  .brand-panel {
-    gap: 16px;
-    padding: 24px;
-  }
-  .brand-text p,
-  .brand-footer {
-    display: none;
-  }
-  .brand-text h2 {
-    font-size: 1.4rem;
-  }
-  main {
-    padding: 28px 20px 48px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
 }

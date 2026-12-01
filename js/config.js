@@ -4,6 +4,7 @@ const CCD_CONFIG = {
     ALLOWED_EMAIL_DOMAIN: "moneaguecollege.edu.jm",
     STUDENT_ID_PATTERN: /^\d{10}$/,
     SITE_URL: "https://ccd-6ja.pages.dev",
-    HOME_PAGE: "dashbaord.html",
+    LOGIN_PAGE: "auth.html",
+    HOME_PAGE: "dashboard.html",
     RESET_PASSWORD_PAGE: "reset-password.html"
 };

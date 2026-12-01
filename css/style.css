@@ -118,7 +118,8 @@ input:focus-visible {
 }
 
 .sidebar nav a,
-#logout-btn {
+#logout-btn,
+#new-post-link {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -136,7 +137,8 @@ input:focus-visible {
 }
 
 .sidebar nav a:hover,
-#logout-btn:hover {
+#logout-btn:hover,
+#new-post-link:hover {
   background: var(--hover);
 }
 
@@ -145,9 +147,13 @@ input:focus-visible {
   font-weight: 600;
 }
 
-#logout-btn {
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   margin-top: auto;
 }
+
 
 @media (max-width: 1263px) {
   :root {
@@ -200,7 +206,11 @@ main {
   overflow-x: auto;
 }
 
-.feed-tabs a {
+.feed-tabs button {
+  font-family: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
   position: relative;
   flex: 1;
   padding: 10px 12px;
@@ -212,16 +222,16 @@ main {
   white-space: nowrap;
 }
 
-.feed-tabs a:hover {
+.feed-tabs button:hover {
   color: var(--ink);
 }
 
-.feed-tabs a[aria-current] {
+.feed-tabs button[aria-pressed="true"] {
   color: var(--ink);
   font-weight: 600;
 }
 
-.feed-tabs a[aria-current]::after {
+.feed-tabs button[aria-pressed="true"]::after {
   content: "";
   position: absolute;
   left: 12px;
@@ -232,7 +242,13 @@ main {
   background: var(--purple-light);
 }
 
-/* ---------- Notice posts (Instagram structure, divider lines only) ---------- */
+/* ---------- Notice posts (image + caption, divider lines only) ---------- */
+
+.feed-status {
+  padding: 40px 24px;
+  color: var(--muted);
+  text-align: center;
+}
 
 .post {
   padding: 20px 24px 16px;
@@ -274,14 +290,8 @@ main {
   font-weight: 600;
 }
 
-.badge {
+.post-author .type-pill {
   margin: 0 2px;
-  padding: 1px 9px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 0.65rem;
-  font-weight: 600;
   vertical-align: 1px;
 }
 
@@ -290,78 +300,22 @@ main {
   font-weight: 400;
 }
 
-/* Square tile: the notice title on a coloured background */
-.post-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  padding: 28px;
+.post-image {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--border);
   border-radius: 6px;
-  text-align: center;
-}
-
-.post-media h3 {
-  font-size: clamp(1.4rem, 6vw, 2rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-}
-
-.post-media--registration {
-  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
-  color: #ffffff;
-}
-
-.post-media--assembly {
-  background: linear-gradient(135deg, #141414 0%, #3b2a6b 100%);
-  color: #ffffff;
-}
-
-.post-media--events {
-  background: linear-gradient(135deg, #fbe3a0 0%, var(--gold) 100%);
-  color: var(--ink);
-}
-
-.post-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0 4px;
-}
-
-.category-chip {
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--purple-tint);
-  color: var(--purple);
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
 .post-caption {
+  margin-top: 12px;
   font-size: 0.9rem;
+  white-space: pre-line;
 }
 
 .post-caption strong {
   margin-right: 4px;
-}
-
-.post-attachment {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 4px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--purple);
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.post-attachment:hover {
-  background: var(--purple-tint);
 }
 
 /* ---------- Right panel ---------- */
@@ -445,7 +399,7 @@ main {
 
 .panel-list li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 8px 0;
 }
@@ -455,18 +409,45 @@ main {
   min-width: 0;
 }
 
-.row-icon {
+.date-chip {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   background: var(--purple-tint);
   color: var(--purple);
-  font-size: 0.85rem;
+  line-height: 1.1;
+}
+
+.date-chip-month {
+  font-size: 0.6rem;
   font-weight: 600;
+  text-transform: uppercase;
+}
+
+.date-chip-day {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.row-desc {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.panel-list .panel-empty {
+  display: block;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .row-title {
@@ -549,7 +530,8 @@ main {
     flex-direction: row;
     justify-content: space-around;
   }
-  #logout-btn {
+  .sidebar-bottom {
+    flex-direction: row;
     margin-top: 0;
   }
   main {
